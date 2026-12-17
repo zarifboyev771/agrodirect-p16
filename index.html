@@ -1,0 +1,2265 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AgroDirect P16 — Fermerdan xaridorga to'g'ridan-to'g'ri savdo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME SYSTEM (Organic Luxury Agritech SaaS)
+       ========================================================================== */
+    :root {
+      --bg: #f4f7f4;
+      --bg-mesh-1: rgba(22, 163, 74, 0.08);
+      --bg-mesh-2: rgba(217, 119, 6, 0.07);
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.84);
+      --surface-2: #ecf2ed;
+      --surface-3: #e1ebe3;
+      --ink: #0f1f17;
+      --ink-2: #2c4035;
+      --muted: #556c5f;
+      --line: #d5e1d8;
+      --line-strong: #b2c7b7;
+
+      /* Buyer Role: Deep Forest Emerald */
+      --brand: #0f5132;
+      --brand-bright: #16a34a;
+      --brand-hover: #0b3f26;
+      --on-brand: #ffffff;
+      --brand-soft: #dcfce7;
+      --brand-text: #14532d;
+      --brand-ring: rgba(22, 163, 74, 0.24);
+
+      /* Farmer Role: Warm Harvest Amber/Gold */
+      --farm: #b45309;
+      --farm-bright: #d97706;
+      --farm-hover: #92400e;
+      --on-farm: #ffffff;
+      --farm-soft: #fef3c7;
+      --farm-text: #92400e;
+      --farm-ring: rgba(217, 119, 6, 0.24);
+
+      /* Semantic Status */
+      --ok-soft: #dcfce7;
+      --ok-text: #15803d;
+      --warn-soft: #fef3c7;
+      --warn-text: #b45309;
+      --bad: #dc2626;
+      --bad-hover: #b91c1c;
+      --on-bad: #ffffff;
+      --bad-soft: #fee2e2;
+      --bad-text: #b91c1c;
+
+      --focus: #16a34a;
+      --shadow-sm: 0 1px 2px rgba(15, 31, 23, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 31, 23, 0.09), 0 2px 6px -2px rgba(15, 31, 23, 0.04);
+      --shadow-lg: 0 22px 48px -12px rgba(15, 31, 23, 0.16), 0 4px 12px -4px rgba(15, 31, 23, 0.06);
+
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --r-pill: 999px;
+
+      --f-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --f-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #08100c;
+        --bg-mesh-1: rgba(34, 197, 94, 0.10);
+        --bg-mesh-2: rgba(245, 158, 11, 0.09);
+        --surface: #101b15;
+        --surface-glass: rgba(16, 27, 21, 0.82);
+        --surface-2: #17261e;
+        --surface-3: #1f3328;
+        --ink: #edf5ef;
+        --ink-2: #cfe0d5;
+        --muted: #8ea899;
+        --line: #22352a;
+        --line-strong: #355041;
+
+        --brand: #22c55e;
+        --brand-bright: #4ade80;
+        --brand-hover: #16a34a;
+        --on-brand: #05180c;
+        --brand-soft: rgba(34, 197, 94, 0.16);
+        --brand-text: #86efac;
+        --brand-ring: rgba(74, 222, 128, 0.25);
+
+        --farm: #f59e0b;
+        --farm-bright: #fbbf24;
+        --farm-hover: #d97706;
+        --on-farm: #1c1002;
+        --farm-soft: rgba(245, 158, 11, 0.16);
+        --farm-text: #fcd34d;
+        --farm-ring: rgba(251, 191, 36, 0.25);
+
+        --ok-soft: rgba(34, 197, 94, 0.16);
+        --ok-text: #86efac;
+        --warn-soft: rgba(245, 158, 11, 0.16);
+        --warn-text: #fcd34d;
+        --bad: #ef4444;
+        --bad-hover: #dc2626;
+        --on-bad: #290505;
+        --bad-soft: rgba(239, 68, 68, 0.18);
+        --bad-text: #fca5a5;
+
+        --focus: #4ade80;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.48);
+        --shadow-lg: 0 24px 50px -12px rgba(0, 0, 0, 0.68);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #08100c;
+      --bg-mesh-1: rgba(34, 197, 94, 0.10);
+      --bg-mesh-2: rgba(245, 158, 11, 0.09);
+      --surface: #101b15;
+      --surface-glass: rgba(16, 27, 21, 0.82);
+      --surface-2: #17261e;
+      --surface-3: #1f3328;
+      --ink: #edf5ef;
+      --ink-2: #cfe0d5;
+      --muted: #8ea899;
+      --line: #22352a;
+      --line-strong: #355041;
+
+      --brand: #22c55e;
+      --brand-bright: #4ade80;
+      --brand-hover: #16a34a;
+      --on-brand: #05180c;
+      --brand-soft: rgba(34, 197, 94, 0.16);
+      --brand-text: #86efac;
+      --brand-ring: rgba(74, 222, 128, 0.25);
+
+      --farm: #f59e0b;
+      --farm-bright: #fbbf24;
+      --farm-hover: #d97706;
+      --on-farm: #1c1002;
+      --farm-soft: rgba(245, 158, 11, 0.16);
+      --farm-text: #fcd34d;
+      --farm-ring: rgba(251, 191, 36, 0.25);
+
+      --ok-soft: rgba(34, 197, 94, 0.16);
+      --ok-text: #86efac;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --warn-text: #fcd34d;
+      --bad: #ef4444;
+      --bad-hover: #dc2626;
+      --on-bad: #290505;
+      --bad-soft: rgba(239, 68, 68, 0.18);
+      --bad-text: #fca5a5;
+
+      --focus: #4ade80;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.48);
+      --shadow-lg: 0 24px 50px -12px rgba(0, 0, 0, 0.68);
+      color-scheme: dark;
+    }
+
+    /* ==========================================================================
+       BASE & AMBIENT BACKGROUND
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -5%, var(--bg-mesh-1), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 88% 5%, var(--bg-mesh-2), transparent 65%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--f-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--f-head); letter-spacing: -0.02em; }
+    a { text-decoration: none; }
+    :focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+
+    .wrap {
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 28px);
+    }
+    .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+    .hint { font-size: 13.5px; color: var(--muted); }
+    .i {
+      width: 18px; height: 18px;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; flex: none;
+    }
+    .stack { display: grid; gap: 14px; }
+
+    /* ==========================================================================
+       STICKY GLASSMORPHIC TOPBAR
+       ========================================================================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .wrap {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-block: 11px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-bright));
+      color: var(--on-brand);
+      display: grid; place-items: center; flex: none;
+      box-shadow: 0 6px 16px -4px var(--brand-ring);
+    }
+    .brand-name {
+      font-family: var(--f-head); font-weight: 700; font-size: 19px;
+      display: flex; align-items: center; gap: 8px; line-height: 1.2;
+    }
+    .brand-sub { font-size: 12.5px; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .role-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600;
+      padding: 6px 14px; border-radius: var(--r-pill);
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--brand-bright);
+      animation: pulse-dot 2s infinite;
+    }
+    .live-dot.farm { background: var(--farm-bright); }
+    @keyframes pulse-dot {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    .i-sun { display: none; }
+    [data-mode="dark"] .i-sun { display: inline; }
+    [data-mode="dark"] .i-moon { display: none; }
+
+    /* ==========================================================================
+       BUTTONS, INPUTS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 9px 16px; border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface); color: var(--ink);
+      font: inherit; font-weight: 600; font-size: 14px;
+      cursor: pointer; text-align: center;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover:not([disabled]) { background: var(--surface-2); transform: translateY(-1px); }
+    .btn:active:not([disabled]) { transform: translateY(0); }
+    .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-brand {
+      background: linear-gradient(135deg, var(--brand), var(--brand-bright));
+      border-color: transparent; color: var(--on-brand);
+      box-shadow: 0 6px 18px -4px var(--brand-ring);
+    }
+    .btn-brand:hover:not([disabled]) {
+      background: linear-gradient(135deg, var(--brand-hover), var(--brand));
+      box-shadow: 0 10px 22px -4px var(--brand-ring);
+    }
+    .btn-farm {
+      background: linear-gradient(135deg, var(--farm), var(--farm-bright));
+      border-color: transparent; color: var(--on-farm);
+      box-shadow: 0 6px 18px -4px var(--farm-ring);
+    }
+    .btn-farm:hover:not([disabled]) {
+      background: linear-gradient(135deg, var(--farm-hover), var(--farm));
+      box-shadow: 0 10px 22px -4px var(--farm-ring);
+    }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover:not([disabled]) { background: var(--surface-2); color: var(--ink); }
+    .btn-soft-brand { background: var(--brand-soft); border-color: transparent; color: var(--brand-text); }
+    .btn-soft-farm { background: var(--farm-soft); border-color: transparent; color: var(--farm-text); }
+    .btn-danger { color: var(--bad-text); border-color: var(--bad); background: transparent; }
+    .btn-danger:hover:not([disabled]) { background: var(--bad-soft); }
+    .btn-danger-solid { background: var(--bad); border-color: var(--bad); color: var(--on-bad); }
+    .btn-danger-solid:hover:not([disabled]) { background: var(--bad-hover); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-xs { min-height: 30px; padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .input, .select {
+      width: 100%; min-height: 44px; padding: 10px 14px;
+      border-radius: 12px; border: 1.5px solid var(--line);
+      background: var(--surface); color: var(--ink);
+      font: inherit; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .input:focus, .select:focus { border-color: var(--focus); box-shadow: 0 0 0 3.5px var(--brand-ring); outline: none; }
+    .input::placeholder { color: var(--muted); opacity: 0.75; }
+
+    .check { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; cursor: pointer; color: var(--ink-2); }
+    .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); flex: none; cursor: pointer; }
+
+    .form-msg { font-size: 13.5px; font-weight: 600; color: var(--bad-text); overflow-wrap: anywhere; }
+    .form-msg:empty { display: none; }
+    .form-msg.ok { color: var(--ok-text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 20px;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: var(--r-pill);
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .badge.ok { background: var(--ok-soft); color: var(--ok-text); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn-text); }
+    .badge.bad { background: var(--bad-soft); color: var(--bad-text); }
+    .badge.neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+
+    /* ==========================================================================
+       CINEMATIC HERO & REAL-PHOTO MOSAIC GALLERY
+       ========================================================================== */
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate;
+      max-width: 100%; margin: 24px auto 28px;
+      padding: clamp(38px, 6.5vw, 72px) clamp(20px, 5vw, 56px);
+      border-radius: 26px; box-shadow: var(--shadow-lg);
+      text-align: center; display: grid; gap: 16px; justify-items: center;
+      color: #fff;
+      background:
+        linear-gradient(160deg, rgba(6, 32, 18, 0.58) 0%, rgba(7, 26, 15, 0.84) 100%),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Apples_on_tree_2011_G1.jpg?width=1600") center / cover no-repeat,
+        linear-gradient(135deg, #0b3f26, #b45309);
+      animation: kenburns 24s ease-in-out infinite alternate;
+      background-size: auto, 112%, auto;
+    }
+    @keyframes kenburns {
+      from { background-position: 0 0, 42% 45%, 0 0; }
+      to { background-position: 0 0, 58% 55%, 0 0; }
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.16); color: #fff;
+      font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(12px);
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.1; color: #fff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      max-width: 760px;
+    }
+    .hero-sub { max-width: 620px; font-size: 16px; color: rgba(255, 255, 255, 0.92); }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .hero-cta .btn { min-height: 48px; padding-inline: 22px; font-size: 15px; }
+    .hero-cta .btn-glass {
+      background: rgba(255, 255, 255, 0.16); color: #fff;
+      border-color: rgba(255, 255, 255, 0.38); backdrop-filter: blur(10px);
+    }
+    .hero-cta .btn-glass:hover { background: rgba(255, 255, 255, 0.25); }
+    .feature-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+    .feature-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px); font-size: 12.5px; font-weight: 600;
+    }
+    .feature-chip svg { width: 14px; height: 14px; color: #86efac; }
+
+    /* Real-Photo Harvest Mosaic */
+    .mosaic-wrap { margin: 0 auto 30px; }
+    .mosaic-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .mosaic-head h2 { font-size: 20px; }
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr 1fr;
+      grid-template-rows: 155px 155px;
+      gap: 12px;
+    }
+    .tile {
+      position: relative; overflow: hidden; border-radius: var(--r-md);
+      box-shadow: var(--shadow-md); background: var(--surface-3);
+      animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    .tile:first-child { grid-row: span 2; }
+    .tile img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tile:hover img { transform: scale(1.09); }
+    .tile::after {
+      content: ""; position: absolute; inset: auto 0 0 0; height: 65%;
+      background: linear-gradient(to top, rgba(6, 18, 11, 0.82), transparent);
+      pointer-events: none;
+    }
+    .tile-info {
+      position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+      color: #fff;
+    }
+    .tile-title { font-family: var(--f-head); font-weight: 700; font-size: 15.5px; line-height: 1.2; text-shadow: 0 2px 8px rgba(0,0,0,0.45); }
+    .tile-price {
+      font-family: var(--f-mono); font-size: 12.5px; font-weight: 700;
+      background: rgba(22, 163, 74, 0.88); color: #fff;
+      padding: 3px 8px; border-radius: 8px; white-space: nowrap;
+    }
+    .tile .art { height: 100%; display: grid; place-items: center; }
+    .tile .art svg { width: 64px; height: 64px; }
+
+    @media (max-width: 780px) {
+      .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 150px 135px 135px; }
+      .tile:first-child { grid-row: auto; grid-column: span 2; }
+    }
+
+    /* Login Portals */
+    .portals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 22px; padding-bottom: 52px;
+    }
+    .portal {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 16px;
+      padding: 26px; border-radius: var(--r-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .portal::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; }
+    .portal.buyer::before { background: linear-gradient(90deg, var(--brand), var(--brand-bright)); }
+    .portal.farmer::before { background: linear-gradient(90deg, var(--farm), var(--farm-bright)); }
+    .portal:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+    .portal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .portal-title { display: flex; align-items: center; gap: 12px; }
+    .portal-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+    .portal.buyer .portal-icon { background: var(--brand-soft); color: var(--brand-text); }
+    .portal.farmer .portal-icon { background: var(--farm-soft); color: var(--farm-text); }
+    .portal h2 { font-size: 21px; }
+    .tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .row-inline { display: flex; gap: 8px; align-items: stretch; }
+    .row-inline .input { flex: 1; min-width: 0; }
+    .pw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+
+    .sms {
+      border: 1.5px dashed var(--brand-bright);
+      border-radius: 12px; padding: 12px 14px;
+      background: var(--brand-soft); color: var(--brand-text);
+      font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .sms strong { font-family: var(--f-mono); letter-spacing: 0.14em; font-size: 18px; }
+
+    .demo-box {
+      border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 14px; background: var(--surface-2); font-size: 13px;
+    }
+    .demo-box summary {
+      cursor: pointer; font-weight: 600; color: var(--ink-2);
+      display: flex; align-items: center; justify-content: space-between; list-style: none;
+    }
+    .demo-box summary::-webkit-details-marker { display: none; }
+    .demo-box dl {
+      display: grid; grid-template-columns: auto 1fr; gap: 4px 14px;
+      margin: 10px 0; padding-top: 8px; border-top: 1px solid var(--line);
+    }
+    .demo-box dt { color: var(--muted); }
+    .demo-box dd { margin: 0; font-family: var(--f-mono); font-weight: 600; }
+
+    /* ==========================================================================
+       DASHBOARD VIEWS (BUYER & FARMER)
+       ========================================================================== */
+    #view-buyer { --role: var(--brand-bright); --role-ink: var(--on-brand); }
+    #view-farmer { --role: var(--farm-bright); --role-ink: var(--on-farm); }
+
+    .view { padding-block: 26px 56px; animation: fade-up 0.3s ease; }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+    .view-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 14px; margin-bottom: 18px;
+    }
+    .view-head h2 { font-size: clamp(24px, 3.5vw, 30px); }
+
+    .tabs {
+      display: flex; gap: 6px; overflow-x: auto;
+      border-bottom: 1.5px solid var(--line); margin-bottom: 22px;
+    }
+    .tab {
+      appearance: none; background: none; border: 0;
+      border-bottom: 3px solid transparent; margin-bottom: -1.5px;
+      padding: 11px 16px; font: inherit; font-weight: 600; font-size: 14.5px;
+      color: var(--muted); cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--role); }
+    .tab-count {
+      font-family: var(--f-mono); font-size: 11.5px; font-weight: 700;
+      padding: 1px 7px; border-radius: var(--r-pill);
+      background: var(--surface-2); color: var(--ink-2);
+    }
+    .tab[aria-selected="true"] .tab-count { background: var(--role); color: var(--role-ink); }
+
+    /* Buyer Promotional Harvest Banner */
+    .banner {
+      position: relative; overflow: hidden; margin-bottom: 22px;
+      border-radius: var(--r-lg); padding: 24px 28px;
+      background:
+        linear-gradient(115deg, rgba(11, 63, 38, 0.94) 0%, rgba(21, 128, 61, 0.86) 58%, rgba(180, 83, 9, 0.85) 100%),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Apples_on_tree_2011_G1.jpg?width=1600") center / cover;
+      color: #fff; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .banner h3 { font-size: clamp(20px, 3vw, 26px); margin-bottom: 6px; }
+    .banner p { font-size: 14px; opacity: 0.92; max-width: 480px; }
+    .banner-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .banner-chips span {
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px); padding: 4px 12px; border-radius: var(--r-pill);
+      font-size: 12.5px; font-weight: 600;
+    }
+    .banner-photos { display: flex; }
+    .banner-photos img {
+      width: 84px; height: 84px; border-radius: 50%; object-fit: cover;
+      border: 3.5px solid rgba(255, 255, 255, 0.92); margin-left: -20px;
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.4); background: #fff;
+    }
+    .banner-photos img:first-child { margin-left: 0; }
+
+    /* Filter & Sort Toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between; margin-bottom: 20px;
+    }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1 1 320px; }
+    .search-wrap { position: relative; flex: 1 1 240px; max-width: 340px; }
+    .search-wrap svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+    .search-wrap .input { padding-left: 40px; }
+    .sort-wrap { min-width: 175px; }
+
+    .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg button {
+      min-height: 36px; padding: 6px 13px; border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .seg button:hover { background: var(--surface-2); }
+    .seg button[aria-pressed="true"] { background: var(--role); border-color: var(--role); color: var(--role-ink); }
+
+    /* KPI Stat Cards */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+      padding: 16px 18px; display: flex; align-items: center; gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--farm-soft); color: var(--farm-text);
+      display: grid; place-items: center; flex: none;
+    }
+    .stat-ico.ok { background: var(--ok-soft); color: var(--ok-text); }
+    .stat-ico.bad { background: var(--bad-soft); color: var(--bad-text); }
+    .stat-body { display: grid; gap: 2px; min-width: 0; }
+    .stat b { font-family: var(--f-mono); font-size: 21px; font-weight: 700; line-height: 1.2; }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+
+    /* Product Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 18px;
+    }
+    .prod {
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 14px; padding: 12px 12px 16px; border-radius: var(--r-md);
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(var(--i, 0) * 60ms);
+    }
+    .prod:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px -14px rgba(22, 163, 74, 0.22), var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+    .prod > .prod-meta, .prod > .btn, .prod > .edit-grid, .prod > .btn-row { margin-inline: 6px; }
+
+    .prod-visual {
+      position: relative; height: 210px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: var(--surface-3);
+    }
+    .prod-visual .photo, .thumb .photo {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .prod:hover .prod-visual .photo { transform: scale(1.08); }
+    .prod-visual::after {
+      content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 2; pointer-events: none;
+      background: linear-gradient(to top, rgba(7, 19, 12, 0.72), transparent);
+    }
+    .prod-visual .art { position: relative; z-index: 1; display: grid; place-items: center; }
+    .prod-visual .art svg { width: 84px; height: 84px; }
+    .prod-visual .badge { position: absolute; top: 11px; right: 11px; z-index: 3; backdrop-filter: blur(10px); box-shadow: var(--shadow-sm); }
+    .prod-visual .fresh {
+      position: absolute; top: 11px; left: 11px; z-index: 3;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.90); color: #14532d;
+      font-size: 11.5px; font-weight: 700; backdrop-filter: blur(8px);
+    }
+    .prod-visual .price-tag {
+      position: absolute; left: 12px; bottom: 10px; z-index: 3; color: #fff;
+      font-family: var(--f-mono); font-weight: 700; font-size: 21px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .prod-visual .price-tag small { font-size: 12px; font-weight: 500; opacity: 0.92; }
+    .prod-visual .cat-pill {
+      position: absolute; right: 12px; bottom: 12px; z-index: 3;
+      font-size: 11px; font-weight: 700; color: #fff;
+      background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px); padding: 2px 8px; border-radius: var(--r-pill);
+    }
+
+    .prod-meta { display: grid; gap: 7px; }
+    .prod h3 { font-size: 18px; line-height: 1.25; }
+    .minline {
+      font-size: 12.5px; color: var(--muted);
+      display: flex; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 10px; background: var(--surface-2);
+    }
+    .minline b { color: var(--ink); }
+
+    .stock-bar-wrap { display: grid; gap: 5px; }
+    .stock-bar-label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+    .stock-bar { height: 7px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
+    .stock-fill { height: 100%; border-radius: var(--r-pill); transition: width 0.35s ease; }
+    .stock-fill.ok { background: linear-gradient(90deg, var(--brand), var(--brand-bright)); }
+    .stock-fill.warn { background: linear-gradient(90deg, var(--farm), var(--farm-bright)); }
+    .stock-fill.bad { background: var(--bad); }
+
+    /* Thumbnails */
+    .thumb {
+      position: relative; width: 54px; height: 54px; border-radius: 12px;
+      overflow: hidden; flex: none; display: grid; place-items: center;
+      background: var(--surface-3); box-shadow: var(--shadow-sm);
+    }
+    .thumb .art svg { width: 32px; height: 32px; }
+
+    /* Farmer Add Product Form with Live Photo Preview */
+    .add-card { display: grid; gap: 16px; margin-bottom: 22px; }
+    .add-top { display: flex; align-items: center; gap: 14px; }
+    .live-preview {
+      position: relative; width: 68px; height: 68px; border-radius: 14px;
+      overflow: hidden; flex: none; background: var(--surface-2);
+      border: 1.5px solid var(--line); display: grid; place-items: center;
+    }
+    .live-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .live-preview .art svg { width: 38px; height: 38px; }
+    .add-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr 0.9fr 0.8fr 1.4fr auto;
+      gap: 10px; align-items: end;
+    }
+
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .list { display: grid; gap: 12px; }
+    .row {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      justify-content: space-between; align-items: center; padding: 16px 18px;
+    }
+    .row-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 280px; }
+    .row .main { min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+    .row .side { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row .title { font-weight: 700; font-size: 15.5px; }
+    .pii-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 8px; background: var(--surface-2);
+      font-size: 13px; width: fit-content; margin-top: 2px;
+    }
+    .pii-pill.open { background: var(--warn-soft); color: var(--warn-text); }
+
+    .confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+    .empty {
+      padding: 36px 20px; text-align: center; color: var(--muted);
+      border: 1.5px dashed var(--line-strong); border-radius: var(--r-md);
+      background: var(--surface);
+    }
+
+    /* Audit Chain */
+    .integrity {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      align-items: center; justify-content: space-between; margin-bottom: 14px;
+    }
+    .integrity.verified { border-color: var(--brand-bright); background: var(--ok-soft); }
+    .integrity.tampered { border-color: var(--bad); background: var(--bad-soft); }
+    .audit-row {
+      display: flex; flex-wrap: wrap; gap: 8px 14px;
+      justify-content: space-between; align-items: center;
+      padding: 12px 16px; font-size: 13.5px;
+    }
+    .audit-row .when { font-family: var(--f-mono); color: var(--muted); font-size: 12px; }
+    .audit-row .what { min-width: 0; flex: 1 1 260px; overflow-wrap: anywhere; }
+    .audit-hash {
+      font-family: var(--f-mono); font-size: 11.5px; color: var(--muted);
+      background: var(--surface-2); padding: 2px 8px; border-radius: 6px;
+    }
+
+    .danger-zone {
+      margin-top: 30px; padding: 18px 20px; border-radius: var(--r-md);
+      border: 1px dashed var(--bad); background: var(--bad-soft);
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       ORDER MODAL
+       ========================================================================== */
+    .modal {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(6, 14, 9, 0.68);
+      backdrop-filter: blur(6px);
+      display: grid; place-items: center; padding: 16px;
+    }
+    .modal-box {
+      width: min(100%, 470px); max-height: 92vh; overflow: auto;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--r-lg); padding: 24px;
+      display: grid; gap: 15px; box-shadow: var(--shadow-lg);
+      animation: modal-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modal-in {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-photo {
+      position: relative; height: 180px; margin: -24px -24px 0;
+      border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden;
+      background: var(--surface-3);
+    }
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-photo .art { height: 100%; display: grid; place-items: center; }
+    .modal-photo .art svg { width: 84px; height: 84px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-head h2 { font-size: 21px; }
+
+    .qty-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      padding: 5px 11px; border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong); background: var(--surface-2);
+      color: var(--ink-2); font-family: var(--f-mono); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .chip-btn:hover { border-color: var(--brand-bright); background: var(--brand-soft); color: var(--brand-text); }
+    .chip-btn.reject-test { border-color: var(--bad); color: var(--bad-text); background: var(--bad-soft); }
+
+    .rule-hint { font-size: 12.5px; font-weight: 600; min-height: 18px; }
+    .rule-hint.ok { color: var(--ok-text); }
+    .rule-hint.bad { color: var(--bad-text); }
+
+    .total-box {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-2);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .total-box strong { font-family: var(--f-mono); font-size: 18px; color: var(--brand-text); }
+
+    .result { border-radius: 14px; padding: 16px; font-size: 14px; display: grid; gap: 8px; }
+    .result.ok { background: var(--ok-soft); color: var(--ok-text); border: 1px solid rgba(22, 163, 74, 0.25); }
+    .result.bad { background: var(--bad-soft); color: var(--bad-text); border: 1px solid rgba(220, 38, 38, 0.25); }
+    .result-head { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; }
+
+    /* Toasts */
+    .toasts {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
+      display: grid; gap: 8px; justify-items: center; pointer-events: none; padding: 18px;
+    }
+    .toast {
+      background: var(--ink); color: var(--bg);
+      padding: 11px 18px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      max-width: min(100%, 460px); box-shadow: var(--shadow-lg);
+      animation: fade-up 0.2s ease;
+    }
+    .toast.warn { background: var(--farm); color: #fff; }
+
+    @media (max-width: 960px) {
+      .add-grid { grid-template-columns: 1fr 1fr; }
+      .add-grid .btn { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .portal { padding: 20px; }
+      .banner-photos img { width: 64px; height: 64px; margin-left: -14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- INLINE SVG ICON SPRITE -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  </svg>
+
+  <!-- STICKY GLASS TOPBAR -->
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo"><svg class="i" style="width:22px;height:22px"><use href="#i-sprout"/></svg></div>
+        <div>
+          <div class="brand-name">AgroDirect <span class="badge ok">P16</span></div>
+          <div class="brand-sub">Fermerdan xaridorga to'g'ridan-to'g'ri savdo</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="role-badge" class="role-badge" hidden></span>
+        <button id="logout-btn" class="btn btn-sm" type="button" data-action="logout" hidden>
+          <svg class="i"><use href="#i-logout"/></svg> Chiqish
+        </button>
+        <button id="theme-btn" class="btn btn-sm" type="button" data-action="toggle-theme" aria-label="Mavzuni almashtirish" title="Kunduzgi / Tungi rejim">
+          <svg class="i i-moon"><use href="#i-moon"/></svg>
+          <svg class="i i-sun"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="empty">Sayt ishlashi uchun JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+
+    <!-- ======================================================================
+         1. DUAL-PORTAL LOGIN VIEW
+         ====================================================================== -->
+    <section id="view-login">
+      <div class="hero">
+        <span class="hero-pill">
+          <span class="live-dot"></span>
+          DIK1305 · P16 Loyiha · Rollar bo'yicha xavfsiz kirish
+        </span>
+        <h1>Fermerdan to'g'ridan-to'g'ri xaridorga</h1>
+        <p class="hero-sub">Vositachilarsiz yangi meva va sabzavotlar savdosi. Har bir buyurtma minimal 5 kg va real ombor zaxirasi qoidasi bilan avtomatik tekshiriladi.</p>
+        <div class="hero-cta">
+          <a class="btn btn-brand" href="#buyer-form">Xaridor sifatida kirish</a>
+          <a class="btn btn-glass" href="#farmer-form">Fermer kabineti</a>
+        </div>
+        <div class="feature-strip">
+          <span class="feature-chip"><svg class="i"><use href="#i-zap"/></svg> 0% vositachi</span>
+          <span class="feature-chip"><svg class="i"><use href="#i-check"/></svg> Minimal 5 kg qoidasi</span>
+          <span class="feature-chip"><svg class="i"><use href="#i-eye"/></svg> Niqoblangan PII</span>
+          <span class="feature-chip"><svg class="i"><use href="#i-shield"/></svg> SHA-256 Audit</span>
+        </div>
+      </div>
+
+      <!-- Real-Photo Harvest Mosaic -->
+      <div class="mosaic-wrap">
+        <div class="mosaic-head">
+          <h2>Bugungi yangi hosil</h2>
+          <span class="hint">O'zbekiston fermerlaridan to'g'ridan-to'g'ri narxlar</span>
+        </div>
+        <div id="mosaic" class="mosaic"></div>
+      </div>
+
+      <div class="portals">
+        <!-- BUYER PORTAL -->
+        <form id="buyer-form" class="card portal buyer" novalidate>
+          <div class="portal-head">
+            <div class="portal-title">
+              <div class="portal-icon"><svg class="i" style="width:24px;height:24px"><use href="#i-cart"/></svg></div>
+              <div>
+                <div class="tag">Xaridor · SMS OTP</div>
+                <h2>Xaridor kirishi</h2>
+              </div>
+            </div>
+            <button class="btn btn-xs btn-soft-brand" type="button" data-action="fill-buyer">Demo to'ldirish</button>
+          </div>
+          <p class="hint">Katalogni ko'ring, 5 kg dan boshlab buyurtma bering va buyurtmalar tarixini kuzating.</p>
+
+          <div class="field">
+            <label for="buyer-name">F.I.Sh.</label>
+            <input id="buyer-name" class="input" type="text" autocomplete="name" maxlength="60" placeholder="Masalan: Zarifboyev Og'abek" required>
+          </div>
+          <div class="field">
+            <label for="buyer-phone">Telefon raqami</label>
+            <div class="row-inline">
+              <input id="buyer-phone" class="input mono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+998 90 123 45 67" required>
+              <button id="send-otp-btn" class="btn" type="button" data-action="send-otp">Kod olish</button>
+            </div>
+          </div>
+
+          <div id="otp-block" class="stack" hidden>
+            <div id="sms-sim" class="sms"></div>
+            <div class="field">
+              <label for="buyer-otp">SMS kodi (6 xonali)</label>
+              <input id="buyer-otp" class="input mono" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+            </div>
+            <p id="otp-timer" class="hint mono" aria-live="off"></p>
+          </div>
+
+          <p id="buyer-msg" class="form-msg" role="alert"></p>
+          <button id="buyer-submit" class="btn btn-brand btn-block" type="submit">
+            <svg class="i"><use href="#i-lock"/></svg> Xaridor sifatida kirish
+          </button>
+        </form>
+
+        <!-- FARMER PORTAL -->
+        <form id="farmer-form" class="card portal farmer" novalidate>
+          <div class="portal-head">
+            <div class="portal-title">
+              <div class="portal-icon"><svg class="i" style="width:24px;height:24px"><use href="#i-package"/></svg></div>
+              <div>
+                <div class="tag">Fermer · Parol + PIN 2FA</div>
+                <h2>Fermer kirishi</h2>
+              </div>
+            </div>
+            <button class="btn btn-xs btn-soft-farm" type="button" data-action="fill-farmer">Avto-to'ldirish</button>
+          </div>
+          <p class="hint">Ombor zaxirasini yangilang, buyurtmalarni boshqaring va SHA-256 audit jurnalini tekshiring.</p>
+
+          <div class="field">
+            <label for="farmer-login">Login</label>
+            <input id="farmer-login" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="ogabek" required>
+          </div>
+          <div class="pw-grid">
+            <div class="field">
+              <label for="farmer-pass">Parol</label>
+              <input id="farmer-pass" class="input" type="password" autocomplete="current-password" maxlength="64" placeholder="••••••••" required>
+            </div>
+            <div class="field">
+              <label for="farmer-pin">PIN (4 raqam)</label>
+              <input id="farmer-pin" class="input mono" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••" required>
+            </div>
+          </div>
+
+          <details class="demo-box">
+            <summary>
+              <span>Demo kirish ma'lumotlari</span>
+              <span class="badge neutral">Ko'rish</span>
+            </summary>
+            <dl>
+              <dt>Login</dt><dd>ogabek</dd>
+              <dt>Parol</dt><dd>Agro2026!</dd>
+              <dt>PIN</dt><dd>7788</dd>
+            </dl>
+            <p class="hint">Faqat o'quv namoyishi uchun. Haqiqiy tizimda parol ochiq ko'rsatilmaydi.</p>
+          </details>
+
+          <p id="farmer-msg" class="form-msg" role="alert"></p>
+          <button id="farmer-submit" class="btn btn-farm btn-block" type="submit">
+            <svg class="i"><use href="#i-lock"/></svg> Fermer kabinetiga kirish
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. BUYER DASHBOARD
+         ====================================================================== -->
+    <section id="view-buyer" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h2 id="buyer-hello">Mahsulotlar katalogi</h2>
+          <p class="hint">Biznes qoidasi: minimal buyurtma <b>5 kg</b>, maksimal miqdor ombordagi joriy zaxiraga teng.</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Xaridor bo'limlari">
+        <button class="tab" role="tab" id="tab-buyer-catalog" aria-selected="true" aria-controls="panel-buyer-catalog" data-action="tab" data-group="buyer" data-tab="catalog">
+          Katalog
+        </button>
+        <button class="tab" role="tab" id="tab-buyer-orders" aria-selected="false" tabindex="-1" aria-controls="panel-buyer-orders" data-action="tab" data-group="buyer" data-tab="orders">
+          Mening buyurtmalarim <span id="buyer-orders-count" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <div id="panel-buyer-catalog" role="tabpanel" aria-labelledby="tab-buyer-catalog" data-panel-group="buyer" data-panel="catalog">
+        <div class="banner">
+          <div>
+            <h3>Bog'dan to'g'ri dasturxoningizga</h3>
+            <p>Fermer uzgan, vositachisiz yetkazilgan yangi meva va sabzavotlar. Narx — fermerning o'z narxi.</p>
+            <div class="banner-chips"><span>Minimal 5 kg</span><span>Real zaxira</span><span>0% vositachi</span></div>
+          </div>
+          <div id="banner-photos" class="banner-photos" aria-hidden="true"></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-wrap">
+              <svg class="i"><use href="#i-search"/></svg>
+              <input id="catalog-search" class="input" type="search" autocomplete="off" maxlength="40" placeholder="Mahsulot qidirish (masalan: olma)...">
+            </div>
+            <div class="sort-wrap">
+              <select id="catalog-sort" class="select" aria-label="Saralash">
+                <option value="default">Saralash: Standart</option>
+                <option value="price-asc">Arzonroq</option>
+                <option value="price-desc">Qimmatroq</option>
+                <option value="stock-desc">Zaxira ko'proq</option>
+              </select>
+            </div>
+          </div>
+          <div id="catalog-filter" class="seg" role="group" aria-label="Katalogni filtrlash"></div>
+        </div>
+
+        <div id="catalog" class="grid" data-clear></div>
+      </div>
+
+      <div id="panel-buyer-orders" role="tabpanel" aria-labelledby="tab-buyer-orders" data-panel-group="buyer" data-panel="orders" hidden>
+        <div id="my-orders" class="list" data-clear></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. FARMER CONSOLE
+         ====================================================================== -->
+    <section id="view-farmer" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h2>Fermer boshqaruv paneli</h2>
+          <p class="hint">Ombor zaxirasi, niqoblangan xaridor buyurtmalari va o'zgarmas SHA-256 audit jurnali.</p>
+        </div>
+      </div>
+
+      <div id="stats" class="stats" data-clear></div>
+
+      <div class="tabs" role="tablist" aria-label="Fermer bo'limlari">
+        <button class="tab" role="tab" id="tab-farmer-inventory" aria-selected="true" aria-controls="panel-farmer-inventory" data-action="tab" data-group="farmer" data-tab="inventory">
+          Ombor zaxirasi
+        </button>
+        <button class="tab" role="tab" id="tab-farmer-orders" aria-selected="false" tabindex="-1" aria-controls="panel-farmer-orders" data-action="tab" data-group="farmer" data-tab="orders">
+          Buyurtmalar <span id="farmer-pending-count" class="tab-count">0</span>
+        </button>
+        <button class="tab" role="tab" id="tab-farmer-audit" aria-selected="false" tabindex="-1" aria-controls="panel-farmer-audit" data-action="tab" data-group="farmer" data-tab="audit">
+          Audit jurnali
+        </button>
+      </div>
+
+      <!-- Inventory Panel -->
+      <div id="panel-farmer-inventory" role="tabpanel" aria-labelledby="tab-farmer-inventory" data-panel-group="farmer" data-panel="inventory">
+        <form id="add-form" class="card add-card" novalidate>
+          <div class="add-top">
+            <div id="np-preview" class="live-preview"></div>
+            <div>
+              <h3 style="font-size:17px">Yangi mahsulot qo'shish</h3>
+              <p class="hint">Olma, Anor, Uzum, Pomidor, Kartoshka yoki Qovun yozsangiz haqiqiy rasmi avtomatik tanlanadi (yoki o'z rasm URL manzilingizni kiriting).</p>
+            </div>
+          </div>
+          <div class="add-grid">
+            <div class="field">
+              <label for="np-name">Mahsulot nomi</label>
+              <input id="np-name" class="input" type="text" maxlength="60" placeholder="Masalan: Gilos (Namangan)">
+            </div>
+            <div class="field">
+              <label for="np-cat">Kategoriya</label>
+              <select id="np-cat" class="select">
+                <option value="Mevalar">Mevalar</option>
+                <option value="Sabzavotlar">Sabzavotlar</option>
+                <option value="Poliz">Poliz</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="np-price">Narxi (so'm/kg)</label>
+              <input id="np-price" class="input mono" type="number" inputmode="numeric" min="100" step="100" placeholder="25000">
+            </div>
+            <div class="field">
+              <label for="np-stock">Zaxira (kg)</label>
+              <input id="np-stock" class="input mono" type="number" inputmode="numeric" min="1" step="1" placeholder="40">
+            </div>
+            <div class="field">
+              <label for="np-photo">Rasm URL (ixtiyoriy)</label>
+              <input id="np-photo" class="input" type="url" maxlength="300" placeholder="Avto-tanlanadi">
+            </div>
+            <button class="btn btn-farm" type="submit">Qo'shish</button>
+          </div>
+          <p id="add-msg" class="form-msg" role="alert"></p>
+        </form>
+
+        <div id="prod-list" class="grid" data-clear></div>
+
+        <div class="danger-zone">
+          <p class="hint" style="color:var(--bad-text)"><b>Demo tiklash:</b> Boshlang'ich 6 ta mahsulot va bo'sh buyurtmalar ro'yxatiga qaytish. Audit jurnali saqlanib qoladi.</p>
+          <div id="reset-slot" data-clear></div>
+        </div>
+      </div>
+
+      <!-- Farmer Orders Panel -->
+      <div id="panel-farmer-orders" role="tabpanel" aria-labelledby="tab-farmer-orders" data-panel-group="farmer" data-panel="orders" hidden>
+        <div id="order-filter" class="seg" role="group" aria-label="Buyurtmalarni saralash" style="margin-bottom:16px"></div>
+        <div id="farmer-orders" class="list" data-clear></div>
+      </div>
+
+      <!-- Audit Panel -->
+      <div id="panel-farmer-audit" role="tabpanel" aria-labelledby="tab-farmer-audit" data-panel-group="farmer" data-panel="audit" hidden>
+        <div id="audit-integrity-card" class="card integrity">
+          <p id="audit-integrity-text" class="hint" style="flex:1 1 260px">Har bir yozuv oldingisining SHA-256 xeshiga bog'langan. Yaxlitlik tekshiruvi ruxsatsiz o'zgartirishlarni aniqlaydi.</p>
+          <button class="btn btn-sm btn-farm" type="button" data-action="verify-audit">
+            <svg class="i"><use href="#i-shield"/></svg> Yaxlitlikni tekshirish
+          </button>
+        </div>
+        <div id="audit-list" class="list" data-clear></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ORDER MODAL -->
+  <div id="modal" class="modal" hidden data-action="close-modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="modal-photo" class="modal-photo"></div>
+      <div class="modal-head">
+        <div>
+          <span class="tag">Buyurtma rasmiylashtirish</span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button class="btn btn-sm btn-ghost" type="button" data-action="close-modal" aria-label="Yopish">
+          <svg class="i"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <p id="modal-meta" class="hint"></p>
+
+      <form id="order-form" class="stack" novalidate>
+        <div class="field">
+          <label for="modal-qty">Buyurtma miqdori (kg)</label>
+          <div class="qty-chips">
+            <button type="button" class="chip-btn reject-test" data-action="set-qty" data-val="3">3 kg (rad testi)</button>
+            <button type="button" class="chip-btn" data-action="set-qty" data-val="5">5 kg</button>
+            <button type="button" class="chip-btn" data-action="set-qty" data-val="10">10 kg</button>
+            <button type="button" class="chip-btn" data-action="set-qty" data-val="25">25 kg</button>
+            <button type="button" class="chip-btn" data-action="set-qty-max">Maksimal</button>
+          </div>
+          <input id="modal-qty" class="input mono" type="number" inputmode="numeric" step="1" placeholder="Kamida 5 kg">
+          <p id="modal-rule-hint" class="rule-hint" aria-live="polite"></p>
+        </div>
+
+        <div class="total-box">
+          <span class="hint">Hisoblangan summa</span>
+          <strong id="modal-total" aria-live="polite">0 so'm</strong>
+        </div>
+
+        <label class="check">
+          <input id="modal-consent" type="checkbox">
+          <span>Ismim va telefon raqamim fermerga niqoblangan holda uzatilishiga roziman.</span>
+        </label>
+
+        <p id="modal-msg" class="form-msg" role="alert"></p>
+        <button class="btn btn-brand btn-block" type="submit">Buyurtmani tasdiqlash</button>
+      </form>
+
+      <div id="modal-result" class="stack" hidden></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ========================================================================
+       CONSTANTS & 6 DEFAULT UZBEK FARM PRODUCTS
+       ======================================================================== */
+    const SALT = 'agrodirect-p16-v2';
+    const FARMER = {
+      login: 'ogabek',
+      name: "Zarifboyev Og'abek",
+      pw: '4bed02a330fe4d04f890e697db43fecb6c6b6badea77848d01b16ba86770bcdf',
+      pin: '894f6a053000ae1b66358814e366c6ff1a2f5655c28269e00cd535ee09611cfc'
+    };
+    const MIN_QTY = 5, LOW_STOCK = 15, MAX_QTY = 100000, MAX_STOCK = 1000000, MAX_PRICE = 100000000;
+    const OTP_TTL = 120000, OTP_TRIES = 3, OTP_RESEND = 30000, IDLE_MS = 10 * 60 * 1000, PII_VIEW_MS = 30000, AUDIT_CAP = 300;
+    const K = { products: 'p16v4_products', orders: 'p16v4_orders', audit: 'p16v4_audit', theme: 'p16v4_theme', lock: 'p16v4_lock_' };
+    const NAME_RE = /^[\p{L}][\p{L}'ʻʼ’‘.\- ]{2,59}$/u;
+
+    const STATUS = {
+      ACCEPTED:  ['Yetkazish kutilmoqda', 'warn'],
+      DELIVERED: ['Yetkazildi', 'ok'],
+      CANCELLED: ['Bekor qilindi', 'neutral'],
+      REJECTED:  ['Rad etilgan', 'bad']
+    };
+    const AUDIT_STATUS = { SUCCESS: 'ok', INFO: 'neutral', WARNING: 'warn', DENIED: 'bad' };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'p1', name: 'Qizil olma (Fargʻona)', category: 'Mevalar', region: 'Fargʻona', farmer: "Zarifboyev Og'abek", price: 12000, stock: 50, maxRef: 80, photo: '' },
+      { id: 'p2', name: 'Kartoshka (Samarqand)', category: 'Sabzavotlar', region: 'Samarqand', farmer: "Zarifboyev Og'abek", price: 5500, stock: 120, maxRef: 150, photo: '' },
+      { id: 'p3', name: 'Pomidor (Toshkent)', category: 'Sabzavotlar', region: 'Toshkent', farmer: "Zarifboyev Og'abek", price: 15000, stock: 12, maxRef: 60, photo: '' },
+      { id: 'p4', name: 'Quva anori (Fargʻona)', category: 'Mevalar', region: 'Fargʻona', farmer: "Zarifboyev Og'abek", price: 22000, stock: 35, maxRef: 60, photo: '' },
+      { id: 'p5', name: 'Parkent uzumi (Toshkent)', category: 'Mevalar', region: 'Toshkent', farmer: "Zarifboyev Og'abek", price: 18000, stock: 45, maxRef: 70, photo: '' },
+      { id: 'p6', name: 'Xorazm qovuni (Xorazm)', category: 'Poliz', region: 'Xorazm', farmer: "Zarifboyev Og'abek", price: 9000, stock: 4, maxRef: 40, photo: '' }
+    ];
+
+    /* ========================================================================
+       VERIFIED REAL FRUIT & VEGETABLE PHOTOGRAPHY (WIKIMEDIA COMMONS + SVG)
+       ======================================================================== */
+    const WIKI_PHOTOS = [
+      ['olma',      'EmpireApples-5b8b02b946e0fb0025947177.jpg'],
+      ['anor',      'Pomegranate_fruit_-_whole_and_piece_with_arils.jpg'],
+      ['kartoshka', 'Patates.jpg'],
+      ['pomidor',   'Bright_red_tomato_and_cross_section02.jpg'],
+      ['uzum',      'Grapes_1.jpg'],
+      ['qovun',     'Cantaloupes.jpg']
+    ];
+
+    function photoFor(name, customUrl, w = 800) {
+      if (customUrl && /^https?:\/\//i.test(customUrl.trim())) return customUrl.trim();
+      const n = String(name || '').toLowerCase();
+      const hit = WIKI_PHOTOS.find(([k]) => n.includes(k));
+      return hit ? `https://commons.wikimedia.org/wiki/Special:FilePath/${hit[1]}?width=${w}` : null;
+    }
+
+    function produceArtwork(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('olma')) {
+        return {
+          bg: 'linear-gradient(135deg, rgba(239,68,68,0.16), rgba(249,115,22,0.10))',
+          svg: `<svg viewBox="0 0 64 64"><path d="M32 16c-2-6 2-10 8-11-1 6-4 9-8 11z" fill="#22c55e"/><path d="M32 16c-1-4-3-7-5-8" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 18c-8-4-19 2-19 16 0 13 9 23 16 23 2 0 3-1 3-1s1 1 3 1c7 0 16-10 16-23 0-14-11-20-19-16z" fill="#ef4444"/><ellipse cx="23" cy="29" rx="3.5" ry="7" transform="rotate(-18 23 29)" fill="#fca5a5" opacity="0.55"/></svg>`
+        };
+      }
+      if (n.includes('kartoshka')) {
+        return {
+          bg: 'linear-gradient(135deg, rgba(217,119,6,0.16), rgba(180,83,9,0.08))',
+          svg: `<svg viewBox="0 0 64 64"><ellipse cx="34" cy="36" rx="22" ry="15" transform="rotate(-14 34 36)" fill="#d99b52"/><ellipse cx="26" cy="28" rx="16" ry="11" transform="rotate(12 26 28)" fill="#e7b673"/><circle cx="22" cy="27" r="1.8" fill="#925e26"/><circle cx="42" cy="37" r="2" fill="#925e26"/></svg>`
+        };
+      }
+      if (n.includes('pomidor')) {
+        return {
+          bg: 'linear-gradient(135deg, rgba(220,38,38,0.16), rgba(34,197,94,0.10))',
+          svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="37" r="20" fill="#dc2626"/><path d="M32 19c-4-4-11-3-13 1 5 0 9 2 13 4 4-2 8-4 13-4-2-4-9-5-13-1z" fill="#16a34a"/></svg>`
+        };
+      }
+      if (n.includes('anor')) {
+        return {
+          bg: 'linear-gradient(135deg, rgba(190,18,60,0.16), rgba(244,63,94,0.09))',
+          svg: `<svg viewBox="0 0 64 64"><path d="M25 14l3-6 4 4 4-4 3 6z" fill="#be123c"/><circle cx="32" cy="36" r="20" fill="#e11d48"/></svg>`
+        };
+      }
+      if (n.includes('uzum')) {
+        return {
+          bg: 'linear-gradient(135deg, rgba(126,34,206,0.15), rgba(34,197,94,0.10))',
+          svg: `<svg viewBox="0 0 64 64"><path d="M32 14v-6" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="24" r="6" fill="#7e22ce"/><circle cx="38" cy="24" r="6" fill="#9333ea"/><circle cx="32" cy="32" r="6" fill="#7e22ce"/><circle cx="24" cy="35" r="6" fill="#a855f7"/><circle cx="40" cy="35" r="6" fill="#9333ea"/><circle cx="32" cy="44" r="6" fill="#7e22ce"/></svg>`
+        };
+      }
+      if (n.includes('qovun')) {
+        return {
+          bg: 'linear-gradient(135deg, rgba(234,179,8,0.18), rgba(132,204,22,0.12))',
+          svg: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="23" ry="16" transform="rotate(-15 32 34)" fill="#eab308"/><path d="M13 39c11-4 27-9 38-11" stroke="#ca8a04" stroke-width="2.5" fill="none"/></svg>`
+        };
+      }
+      return {
+        bg: 'linear-gradient(135deg, rgba(22,163,74,0.15), rgba(16,185,129,0.08))',
+        svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="19" fill="#16a34a" opacity="0.18"/><path d="M22 44c0-14 10-24 24-24 0 14-10 24-24 24z" fill="#16a34a"/><path d="M22 44l16-16" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      };
+    }
+
+    function visual(name, customUrl, w = 800) {
+      const url = photoFor(name, customUrl, w);
+      return url
+        ? `<img class="photo" data-photo="${esc(name)}" src="${esc(url)}" alt="${esc(name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+        : `<div class="art">${produceArtwork(name).svg}</div>`;
+    }
+
+    document.addEventListener('error', e => {
+      const t = e.target;
+      if (t && t.tagName === 'IMG' && t.dataset && t.dataset.photo) {
+        const d = document.createElement('div');
+        d.className = 'art';
+        d.innerHTML = produceArtwork(t.dataset.photo).svg;
+        t.replaceWith(d);
+      }
+    }, true);
+
+    /* ========================================================================
+       PURE-JS SHA-256 FALLBACK (HTTPS + local file:// compatible)
+       ======================================================================== */
+    function sha256Pure(ascii) {
+      const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let result = '', words = [];
+      const bytes = new TextEncoder().encode(ascii);
+      const asciiBitLength = bytes.length * 8;
+      let hash = sha256Pure.h || [], k = sha256Pure.k || [];
+      let primeCounter = k.length, isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      sha256Pure.h = hash.slice(0, 8); sha256Pure.k = k;
+      hash = sha256Pure.h.slice(0);
+      const padded = new Uint8Array(bytes.length + 1);
+      padded.set(bytes); padded[bytes.length] = 0x80;
+      for (let i = 0; i < padded.length; i++) words[i >> 2] |= padded[i] << ((3 - i) % 4) * 8;
+      while ((words.length % 16) !== 14) words.push(0);
+      words.push((asciiBitLength / maxWord) | 0);
+      words.push(asciiBitLength | 0);
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j >= 0; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function sha256(text) {
+      try {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch {}
+      return sha256Pure(text);
+    }
+
+    function randInt(max) {
+      if (window.crypto && crypto.getRandomValues) {
+        return crypto.getRandomValues(new Uint32Array(1))[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function safeEqual(a, b) {
+      a = String(a); b = String(b);
+      if (a.length !== b.length) return false;
+      let d = 0;
+      for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return d === 0;
+    }
+
+    /* ========================================================================
+       HELPERS, STORAGE & STATE
+       ======================================================================== */
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
+    const money = n => fmt(n) + " so'm";
+    const fmtDT = ts => new Date(ts).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const clampInt = (v, min, max) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min; };
+    const digits = s => String(s).replace(/\D/g, '');
+    const normPhone = s => { let d = digits(s); if (d.length === 9) d = '998' + d; return /^998\d{9}$/.test(d) ? d : null; };
+    const fmtPhone = d => /^\d{12}$/.test(d) ? `+${d.slice(0,3)} ${d.slice(3,5)} ${d.slice(5,8)} ${d.slice(8,10)} ${d.slice(10,12)}` : '—';
+    const maskPhone = d => /^\d{12}$/.test(d) ? `+${d.slice(0,3)} ${d.slice(3,5)} *** ** ${d.slice(10,12)}` : '—';
+    const maskName = n => { const p = String(n).trim().split(/\s+/); return p[0] + (p[1] ? ' ' + p[1][0] + '.' : ''); };
+    const rid = p => p + '-' + Date.now().toString(36).toUpperCase() + '-' + randInt(9999).toString(36).toUpperCase().padStart(3, '0');
+    const cleanId = (v, p) => String(v == null ? '' : v).replace(/[^\w-]/g, '').slice(0, 40) || rid(p);
+
+    const mem = {};
+    const store = {
+      get(k) { try { const v = localStorage.getItem(k); return v === null ? (mem[k] ?? null) : v; } catch { return mem[k] ?? null; } },
+      set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch {} }
+    };
+    const read = (k, fb) => { try { const raw = store.get(k); return raw == null ? fb : JSON.parse(raw); } catch { return fb; } };
+    const write = (k, v) => store.set(k, JSON.stringify(v));
+
+    const state = { user: null, products: [], orders: [] };
+    const ui = {
+      buyerTab: 'catalog', farmerTab: 'inventory',
+      catalogFilter: 'all', catalogSort: 'default', orderFilter: 'active',
+      confirm: null, otp: null, revealed: {},
+      modalProduct: null, lastFocus: null, lastActive: Date.now(),
+      farmerLocked: false, buyerLocked: false
+    };
+
+    function loadProducts() {
+      const raw = read(K.products, null);
+      const src = Array.isArray(raw) ? raw : DEFAULT_PRODUCTS;
+      return src.filter(p => p && typeof p === 'object').map(p => ({
+        id: cleanId(p.id, 'P'),
+        name: String(p.name == null ? '' : p.name).slice(0, 60),
+        category: ['Mevalar', 'Sabzavotlar', 'Poliz'].includes(p.category) ? p.category : 'Mevalar',
+        region: String(p.region || "O'zbekiston").slice(0, 30),
+        farmer: String(p.farmer == null ? '' : p.farmer).slice(0, 40),
+        price: clampInt(p.price, 0, MAX_PRICE),
+        stock: clampInt(p.stock, 0, MAX_STOCK),
+        maxRef: clampInt(p.maxRef || Math.max(p.stock, 50), 10, MAX_STOCK),
+        photo: String(p.photo || '').slice(0, 300)
+      }));
+    }
+    function loadOrders() {
+      const raw = read(K.orders, []);
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(o => o && typeof o === 'object' && STATUS[o.status]).map(o => ({
+        id: cleanId(o.id, 'ORD'),
+        buyerName: String(o.buyerName || '').slice(0, 60),
+        buyerPhone: digits(o.buyerPhone || '').slice(0, 12),
+        productId: cleanId(o.productId, 'P'),
+        productName: String(o.productName || '').slice(0, 60),
+        productPhoto: String(o.productPhoto || '').slice(0, 300),
+        qty: clampInt(o.qty, 0, MAX_QTY),
+        unitPrice: clampInt(o.unitPrice, 0, MAX_PRICE),
+        total: clampInt(o.total, 0, 1e13),
+        status: o.status,
+        reason: String(o.reason || '').slice(0, 200),
+        ts: clampInt(o.ts, 0, 8.64e15)
+      }));
+    }
+    function loadAudit() {
+      const raw = read(K.audit, []);
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(a => a && typeof a === 'object').map(a => ({
+        ts: clampInt(a.ts, 0, 8.64e15),
+        actor: String(a.actor || '').slice(0, 80),
+        action: String(a.action || '').slice(0, 200),
+        status: AUDIT_STATUS[a.status] ? a.status : 'INFO',
+        prev: String(a.prev || '').slice(0, 64),
+        hash: String(a.hash || '').slice(0, 64)
+      }));
+    }
+    function refresh() { state.products = loadProducts(); state.orders = loadOrders(); }
+    function commit() { write(K.products, state.products); write(K.orders, state.orders); }
+
+    /* ========================================================================
+       AUDIT LOG (SHA-256 HASH CHAIN)
+       ======================================================================== */
+    let auditQueue = Promise.resolve();
+    function logAudit(actor, action, status) {
+      auditQueue = auditQueue.then(async () => {
+        const list = loadAudit();
+        const prev = list.length ? list[list.length - 1].hash : 'GENESIS';
+        const ts = Date.now();
+        actor = String(actor).slice(0, 80);
+        action = String(action).slice(0, 200);
+        const hash = await sha256([prev, ts, actor, action, status].join('|'));
+        list.push({ ts, actor, action, status, prev, hash });
+        while (list.length > AUDIT_CAP) list.shift();
+        write(K.audit, list);
+        if (state.user && state.user.role === 'FARMER' && ui.farmerTab === 'audit') renderAudit();
+      }).catch(() => {});
+      return auditQueue;
+    }
+
+    async function verifyAudit() {
+      if (!need('FARMER')) return;
+      const card = $('#audit-integrity-card');
+      const out = $('#audit-integrity-text');
+      card.classList.remove('verified', 'tampered');
+      const list = loadAudit();
+      if (!list.length) { out.textContent = "Audit jurnali hozircha bo'sh."; return; }
+      for (let i = 0; i < list.length; i++) {
+        const e = list[i];
+        const linked = i === 0 || e.prev === list[i - 1].hash;
+        const h = await sha256([e.prev, e.ts, e.actor, e.action, e.status].join('|'));
+        if (!linked || h !== e.hash) {
+          card.classList.add('tampered');
+          out.innerHTML = `<b style="color:var(--bad-text)">Diqqat!</b> ${i + 1}-yozuvda SHA-256 zanjiri buzilgani aniqlandi.`;
+          return;
+        }
+      }
+      card.classList.add('verified');
+      out.innerHTML = `<b style="color:var(--ok-text)">Zanjir butun:</b> Barcha ${list.length} ta yozuv SHA-256 orqali tasdiqlandi, o'zgartirish topilmadi.`;
+    }
+
+    /* ========================================================================
+       BRUTE-FORCE LOCK & UI UTILITIES
+       ======================================================================== */
+    const getLock = s => read(K.lock + s, { count: 0, until: 0, level: 0 });
+    const lockLeft = s => Math.max(0, getLock(s).until - Date.now());
+    function registerFail(s) {
+      const l = getLock(s); l.count++;
+      if (l.count >= 3) {
+        l.level++;
+        l.until = Date.now() + 30000 * Math.pow(2, Math.min(l.level - 1, 5));
+        l.count = 0;
+      }
+      write(K.lock + s, l);
+      return l;
+    }
+    const clearLock = s => write(K.lock + s, { count: 0, until: 0, level: 0 });
+
+    function toast(msg, kind) {
+      const t = document.createElement('div');
+      t.className = 'toast' + (kind === 'warn' ? ' warn' : '');
+      t.textContent = msg;
+      $('#toasts').appendChild(t);
+      setTimeout(() => t.remove(), 3800);
+    }
+    function need(role) {
+      if (state.user && state.user.role === role) return true;
+      logAudit(state.user ? state.user.name : 'Mehmon', 'Ruxsatsiz amalga urinish', 'DENIED');
+      return false;
+    }
+
+    function effectiveTheme() {
+      const t = document.documentElement.dataset.theme;
+      return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+    function syncThemeIcon() { $('#theme-btn').dataset.mode = effectiveTheme(); }
+    function toggleTheme() {
+      const n = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = n;
+      store.set(K.theme, n);
+      syncThemeIcon();
+    }
+
+    function stockState(stock) {
+      if (stock <= 0) return { label: 'Tugagan', cls: 'bad' };
+      if (stock < MIN_QTY) return { label: 'Minimaldan kam', cls: 'bad' };
+      if (stock <= LOW_STOCK) return { label: 'Kam qoldi', cls: 'warn' };
+      return { label: 'Mavjud', cls: 'ok' };
+    }
+    const statusBadge = s => `<span class="badge ${STATUS[s][1]}">${STATUS[s][0]}</span>`;
+    const askBtn = (key, label, cls) => `<button class="btn btn-sm ${cls || ''}" type="button" data-action="ask" data-key="${esc(key)}">${label}</button>`;
+    const confirmBox = (yesAction, id, text) => `<span class="confirm">${text || 'Ishonchingiz komilmi?'} <button class="btn btn-sm btn-danger-solid" type="button" data-action="${yesAction}" data-id="${esc(id)}">Ha</button> <button class="btn btn-sm" type="button" data-action="unask">Yo'q</button></span>`;
+
+    /* ========================================================================
+       AUTH: BUYER (SMS OTP) & FARMER (2FA PAROL + PIN)
+       ======================================================================== */
+    function readBuyerFields() {
+      const name = $('#buyer-name').value.trim().replace(/\s+/g, ' ');
+      const phone = normPhone($('#buyer-phone').value);
+      const msg = $('#buyer-msg');
+      msg.className = 'form-msg'; msg.textContent = '';
+      if (!NAME_RE.test(name)) { msg.textContent = "F.I.Sh. ni to'g'ri kiriting (kamida 3 ta harf)."; $('#buyer-name').focus(); return null; }
+      if (!phone) { msg.textContent = "Telefon raqamini +998 XX XXX XX XX ko'rinishida kiriting."; $('#buyer-phone').focus(); return null; }
+      return { name, phone };
+    }
+    function hideOtp() { ui.otp = null; $('#otp-block').hidden = true; $('#buyer-otp').value = ''; updateOtpUi(); }
+
+    function sendOtp() {
+      const f = readBuyerFields(); if (!f) return;
+      if (lockLeft('buyer') > 0) { updateLockUi(); return; }
+      const now = Date.now();
+      if (ui.otp && now < ui.otp.sentAt + OTP_RESEND) return;
+      const code = String(100000 + randInt(900000));
+      ui.otp = { code, phone: f.phone, exp: now + OTP_TTL, tries: 0, sentAt: now };
+      $('#sms-sim').innerHTML = `<span>Demo SMS kodi: <strong>${code}</strong></span><button type="button" class="btn btn-xs btn-brand" data-action="apply-otp" data-code="${code}">Kiritish</button>`;
+      $('#otp-block').hidden = false; $('#buyer-otp').value = ''; $('#buyer-otp').focus();
+      logAudit(maskPhone(f.phone), 'SMS OTP kodi yuborildi', 'INFO');
+      updateOtpUi();
+    }
+
+    function loginBuyer() {
+      const f = readBuyerFields(); if (!f) return;
+      if (!ui.otp) { sendOtp(); return; }
+      const msg = $('#buyer-msg');
+      if (lockLeft('buyer') > 0) { updateLockUi(); return; }
+      if (ui.otp.phone !== f.phone) { hideOtp(); msg.textContent = "Telefon raqami o'zgargan. Yangi kod oling."; return; }
+      if (Date.now() > ui.otp.exp) { hideOtp(); msg.textContent = 'Kod muddati tugadi. Yangi kod oling.'; return; }
+      const entered = $('#buyer-otp').value.trim();
+      if (!/^\d{6}$/.test(entered)) { msg.textContent = '6 xonali kodni kiriting.'; $('#buyer-otp').focus(); return; }
+      if (safeEqual(entered, ui.otp.code)) {
+        clearLock('buyer'); hideOtp();
+        state.user = { role: 'BUYER', name: f.name, phone: f.phone };
+        logAudit(`${f.name} (${maskPhone(f.phone)})`, 'Xaridor tizimga kirdi (OTP tasdiqlandi)', 'SUCCESS');
+        enterApp();
+      } else {
+        ui.otp.tries++;
+        const l = registerFail('buyer');
+        logAudit(maskPhone(f.phone), "Noto'g'ri SMS OTP kiritildi", 'DENIED');
+        if (ui.otp.tries >= OTP_TRIES || l.until > Date.now()) { hideOtp(); msg.textContent = 'Urinishlar tugadi. Biroz kutib, yangi kod oling.'; }
+        else { msg.textContent = `Kod noto'g'ri. Qolgan urinish: ${OTP_TRIES - ui.otp.tries}.`; }
+        updateLockUi();
+      }
+    }
+
+    async function loginFarmer() {
+      const msg = $('#farmer-msg'); msg.textContent = '';
+      if (lockLeft('farmer') > 0) { updateLockUi(); return; }
+      const login = $('#farmer-login').value.trim().toLowerCase();
+      const pass = $('#farmer-pass').value;
+      const pin = $('#farmer-pin').value.trim();
+      if (!login || !pass || !/^\d{4}$/.test(pin)) { msg.textContent = 'Login, parol va 4 xonali PIN ni kiriting.'; return; }
+      const btn = $('#farmer-submit'); btn.disabled = true;
+      const [h1, h2] = await Promise.all([sha256(`${SALT}|pw|${login}|${pass}`), sha256(`${SALT}|pin|${login}|${pin}`)]);
+      btn.disabled = false;
+      if (safeEqual(h1, FARMER.pw) && safeEqual(h2, FARMER.pin)) {
+        clearLock('farmer');
+        $('#farmer-pass').value = ''; $('#farmer-pin').value = '';
+        state.user = { role: 'FARMER', name: FARMER.name, phone: null };
+        logAudit(FARMER.name, 'Fermer 2FA orqali tizimga kirdi', 'SUCCESS');
+        enterApp();
+      } else {
+        const l = registerFail('farmer');
+        logAudit(login.slice(0, 30), 'Muvaffaqiyatsiz kirish urinishi', 'WARNING');
+        if (l.until > Date.now()) updateLockUi();
+        else msg.textContent = `Login, parol yoki PIN noto'g'ri. Qolgan urinish: ${3 - l.count}.`;
+      }
+    }
+
+    /* ========================================================================
+       SESSION & NAVIGATION
+       ======================================================================== */
+    function enterApp() {
+      ui.lastActive = Date.now(); ui.confirm = null; ui.revealed = {};
+      $('#view-login').hidden = true;
+      const isBuyer = state.user.role === 'BUYER';
+      $('#role-badge').hidden = false; $('#logout-btn').hidden = false;
+      $('#role-badge').innerHTML = `<span class="live-dot ${isBuyer ? '' : 'farm'}"></span> ${isBuyer ? 'Xaridor' : 'Fermer'} · ${esc(state.user.name)}`;
+      $('#view-buyer').hidden = !isBuyer; $('#view-farmer').hidden = isBuyer;
+      if (isBuyer) {
+        const parts = state.user.name.split(' ');
+        $('#buyer-hello').textContent = 'Salom, ' + (parts[1] || parts[0]) + '!';
+        setTab('buyer', 'catalog');
+      } else {
+        updateAddPreview();
+        setTab('farmer', 'inventory');
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function logout(reason) {
+      if (state.user) logAudit(state.user.name, reason ? 'Faolsizlik sababli avtomatik chiqish' : 'Tizimdan chiqdi', 'INFO');
+      state.user = null; state.products = []; state.orders = [];
+      ui.revealed = {}; ui.confirm = null; ui.otp = null;
+      closeModal(true);
+      ['#view-buyer', '#view-farmer', '#role-badge', '#logout-btn'].forEach(s => { $(s).hidden = true; });
+      $$('[data-clear]').forEach(n => { n.innerHTML = ''; });
+      $('#view-login').hidden = false;
+      ['#buyer-otp', '#farmer-pass', '#farmer-pin'].forEach(s => { $(s).value = ''; });
+      $('#otp-block').hidden = true;
+      $('#buyer-msg').textContent = ''; $('#farmer-msg').textContent = '';
+      renderMosaic();
+      if (reason) toast(reason, 'warn');
+      window.scrollTo(0, 0);
+    }
+
+    function setTab(group, tab) {
+      if (group === 'buyer') ui.buyerTab = tab; else ui.farmerTab = tab;
+      $$(`[role="tab"][data-group="${group}"]`).forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      $$(`[data-panel-group="${group}"]`).forEach(p => { p.hidden = p.dataset.panel !== tab; });
+      ui.confirm = null;
+      renderCurrent();
+    }
+
+    function renderCurrent() {
+      if (!state.user) return;
+      refresh();
+      if (state.user.role === 'BUYER') {
+        const mineCount = state.orders.filter(o => o.buyerPhone === state.user.phone).length;
+        $('#buyer-orders-count').textContent = mineCount;
+        if (ui.buyerTab === 'catalog') renderCatalog();
+        else renderMyOrders();
+      } else {
+        const pending = state.orders.filter(o => o.status === 'ACCEPTED').length;
+        $('#farmer-pending-count').textContent = pending;
+        renderStats();
+        if (ui.farmerTab === 'inventory') renderInventory();
+        else if (ui.farmerTab === 'orders') renderFarmerOrders();
+        else renderAudit();
+      }
+    }
+
+    /* ========================================================================
+       RENDERERS: MOSAIC & BUYER
+       ======================================================================== */
+    function renderMosaic() {
+      const prods = loadProducts().slice(0, 5);
+      $('#mosaic').innerHTML = prods.map((p, i) => `
+        <div class="tile" style="--i:${i}">
+          ${visual(p.name, p.photo, i === 0 ? 900 : 600)}
+          <div class="tile-info">
+            <span class="tile-title">${esc(p.name)}</span>
+            <span class="tile-price">${fmt(p.price)} so'm</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const CAT_FILTERS = [
+      ['all', 'Hammasi'],
+      ['Mevalar', 'Mevalar'],
+      ['Sabzavotlar', 'Sabzavotlar'],
+      ['Poliz', 'Poliz'],
+      ['available', 'Mavjud'],
+      ['low', 'Kam qoldi']
+    ];
+
+    function renderCatalog() {
+      $('#catalog-filter').innerHTML = CAT_FILTERS.map(([v, l]) =>
+        `<button type="button" data-action="cat-filter" data-value="${v}" aria-pressed="${ui.catalogFilter === v}">${l}</button>`
+      ).join('');
+
+      const q = $('#catalog-search').value.trim().toLowerCase();
+      let list = state.products.filter(p => {
+        if (!p.name.toLowerCase().includes(q) && !p.region.toLowerCase().includes(q)) return false;
+        if (ui.catalogFilter === 'available') return p.stock >= MIN_QTY;
+        if (ui.catalogFilter === 'low') return p.stock > 0 && p.stock <= LOW_STOCK;
+        if (['Mevalar', 'Sabzavotlar', 'Poliz'].includes(ui.catalogFilter)) return p.category === ui.catalogFilter;
+        return true;
+      });
+
+      if (ui.catalogSort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (ui.catalogSort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (ui.catalogSort === 'stock-desc') list.sort((a, b) => b.stock - a.stock);
+
+      $('#catalog').innerHTML = list.length ? list.map((p, idx) => {
+        const s = stockState(p.stock);
+        const can = p.stock >= MIN_QTY;
+        const pct = Math.min(100, Math.round((p.stock / Math.max(p.maxRef || 60, p.stock, 1)) * 100));
+        const label = can ? 'Buyurtma berish' : (p.stock <= 0 ? 'Zaxira tugagan' : `Qoldiq ${MIN_QTY} kg dan kam`);
+        return `<article class="card prod" style="--i:${Math.min(idx, 10)}">
+          <div class="prod-visual">
+            ${visual(p.name, p.photo, 800)}
+            <span class="fresh">${esc(p.region)} · Yangi</span>
+            <span class="badge ${s.cls}">${s.label}</span>
+            <span class="price-tag">${fmt(p.price)} <small>so'm/kg</small></span>
+            <span class="cat-pill">${esc(p.category)}</span>
+          </div>
+          <div class="prod-meta">
+            <h3>${esc(p.name)}</h3>
+            <p class="hint">Fermer: ${esc(p.farmer)}</p>
+            <p class="minline"><span>Minimal ${MIN_QTY} kg</span><b class="mono">${money(MIN_QTY * p.price)}</b></p>
+            <div class="stock-bar-wrap">
+              <div class="stock-bar-label"><span>Ombor zaxirasi</span><span class="mono"><b>${fmt(p.stock)} kg</b></span></div>
+              <div class="stock-bar"><div class="stock-fill ${s.cls}" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+          <button class="btn btn-brand btn-block" type="button" data-action="open-order" data-id="${esc(p.id)}" ${can ? '' : 'disabled'}>
+            ${label}
+          </button>
+        </article>`;
+      }).join('') : '<p class="empty" style="grid-column:1/-1">Bunday mahsulot topilmadi.</p>';
+    }
+
+    function renderMyOrders() {
+      const mine = state.orders.filter(o => o.buyerPhone === state.user.phone);
+      $('#my-orders').innerHTML = mine.length ? mine.map(o => `<article class="card row">
+        <div class="row-left">
+          <div class="thumb">${visual(o.productName, o.productPhoto, 240)}</div>
+          <div class="main">
+            <span class="title">${esc(o.productName)} · <span class="mono">${fmt(o.qty)} kg</span></span>
+            <span class="hint"><span class="mono">${esc(o.id)}</span> · ${fmtDT(o.ts)}</span>
+            <span class="hint">${o.status === 'REJECTED' ? '<span style="color:var(--bad-text)">' + esc(o.reason) + '</span>' : 'Jami: <b class="mono">' + money(o.total) + '</b>'}</span>
+          </div>
+        </div>
+        <div class="side">${statusBadge(o.status)}</div>
+      </article>`).join('') : '<p class="empty">Hozircha buyurtmalaringiz yo\'q. Katalogdan mahsulot tanlang.</p>';
+    }
+
+    /* ========================================================================
+       RENDERERS: FARMER
+       ======================================================================== */
+    function renderStats() {
+      const low = state.products.filter(p => p.stock <= LOW_STOCK).length;
+      const waiting = state.orders.filter(o => o.status === 'ACCEPTED').length;
+      const sold = state.orders.filter(o => o.status === 'DELIVERED').reduce((a, o) => a + o.total, 0);
+      $('#stats').innerHTML = `
+        <div class="stat"><div class="stat-ico"><svg class="i"><use href="#i-package"/></svg></div><div class="stat-body"><b>${fmt(state.products.length)}</b><span>Mahsulotlar</span></div></div>
+        <div class="stat"><div class="stat-ico ${low ? 'bad' : 'ok'}"><svg class="i"><use href="#i-alert"/></svg></div><div class="stat-body"><b>${fmt(low)}</b><span>Kam qolgan (≤${LOW_STOCK} kg)</span></div></div>
+        <div class="stat"><div class="stat-ico"><svg class="i"><use href="#i-clock"/></svg></div><div class="stat-body"><b>${fmt(waiting)}</b><span>Yetkazish kutilmoqda</span></div></div>
+        <div class="stat"><div class="stat-ico ok"><svg class="i"><use href="#i-wallet"/></svg></div><div class="stat-body"><b>${fmt(sold)}</b><span>Yetkazilgan savdo, so'm</span></div></div>`;
+    }
+
+    function updateAddPreview() {
+      const name = $('#np-name').value.trim();
+      const custom = $('#np-photo').value.trim();
+      $('#np-preview').innerHTML = visual(name || 'olma', custom, 240);
+    }
+
+    function renderInventory() {
+      $('#prod-list').innerHTML = state.products.length ? state.products.map(p => {
+        const s = stockState(p.stock), id = esc(p.id);
+        return `<article class="card prod">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 6px 0">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <div class="thumb">${visual(p.name, p.photo, 240)}</div>
+              <div style="min-width:0">
+                <h3 style="font-size:16px;overflow-wrap:anywhere">${esc(p.name)}</h3>
+                <span class="hint" style="font-size:12px">${esc(p.category)}</span>
+              </div>
+            </div>
+            <span class="badge ${s.cls}">${fmt(p.stock)} kg</span>
+          </div>
+          <div class="edit-grid">
+            <div class="field"><label for="price-${id}">Narxi (so'm/kg)</label><input id="price-${id}" class="input mono" type="number" inputmode="numeric" min="100" step="100" value="${p.price}"></div>
+            <div class="field"><label for="stock-${id}">Zaxira (kg)</label><input id="stock-${id}" class="input mono" type="number" inputmode="numeric" min="0" step="1" value="${p.stock}"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-farm" type="button" data-action="save-prod" data-id="${id}">Saqlash</button>
+            <button class="btn btn-sm" type="button" data-action="restock" data-id="${id}">+20 kg</button>
+            ${ui.confirm === 'del:' + p.id ? confirmBox('del-prod', p.id, "O'chirilsinmi?") : askBtn('del:' + p.id, "O'chirish", 'btn-danger')}
+          </div>
+        </article>`;
+      }).join('') : '<p class="empty" style="grid-column:1/-1">Ombor bo\'sh. Yuqoridagi shakl orqali mahsulot qo\'shing.</p>';
+
+      $('#reset-slot').innerHTML = ui.confirm === 'reset:demo'
+        ? confirmBox('reset-demo', 'demo', "Demo ma'lumotlari tiklansinmi?")
+        : askBtn('reset:demo', "Demo ma'lumotlarini tiklash", 'btn-danger-solid');
+    }
+
+    const ORDER_FILTERS = [
+      ['active', 'Kutilayotgan', o => o.status === 'ACCEPTED'],
+      ['done', 'Yetkazilgan', o => o.status === 'DELIVERED'],
+      ['closed', 'Bekor / rad', o => o.status === 'CANCELLED' || o.status === 'REJECTED'],
+      ['all', 'Hammasi', () => true]
+    ];
+
+    function renderFarmerOrders() {
+      $('#order-filter').innerHTML = ORDER_FILTERS.map(([v, l, fn]) => {
+        const cnt = state.orders.filter(fn).length;
+        return `<button type="button" data-action="filter" data-value="${v}" aria-pressed="${ui.orderFilter === v}">${l} <span class="mono" style="opacity:.8">(${cnt})</span></button>`;
+      }).join('');
+
+      const activeFn = ORDER_FILTERS.find(x => x[0] === ui.orderFilter)[2];
+      const list = state.orders.filter(activeFn);
+      const now = Date.now();
+
+      $('#farmer-orders').innerHTML = list.length ? list.map(o => {
+        const leftMs = (ui.revealed[o.id] || 0) - now;
+        const rev = leftMs > 0;
+        const name = rev ? o.buyerName : maskName(o.buyerName);
+        const phone = rev ? fmtPhone(o.buyerPhone) : maskPhone(o.buyerPhone);
+        const acts = [];
+        if (!rev) {
+          acts.push(`<button class="btn btn-sm" type="button" data-action="reveal" data-id="${esc(o.id)}"><svg class="i"><use href="#i-eye"/></svg> Ma'lumotni ko'rish</button>`);
+        } else {
+          acts.push(`<span class="badge warn mono">${Math.ceil(leftMs / 1000)}s</span>`);
+        }
+        if (o.status === 'ACCEPTED') {
+          acts.push(`<button class="btn btn-sm btn-farm" type="button" data-action="deliver" data-id="${esc(o.id)}">Yetkazildi</button>`);
+          acts.push(ui.confirm === 'cancel:' + o.id ? confirmBox('cancel-order', o.id, 'Bekor qilinsinmi?') : askBtn('cancel:' + o.id, 'Bekor qilish', 'btn-danger'));
+        }
+        return `<article class="card row">
+          <div class="row-left">
+            <div class="thumb">${visual(o.productName, o.productPhoto, 240)}</div>
+            <div class="main">
+              <span class="title">${esc(o.productName)} · <span class="mono">${fmt(o.qty)} kg</span></span>
+              <span class="hint"><span class="mono">${esc(o.id)}</span> · ${fmtDT(o.ts)} · ${o.status === 'REJECTED' ? '<span style="color:var(--bad-text)">' + esc(o.reason) + '</span>' : '<b class="mono">' + money(o.total) + '</b>'}</span>
+              <span class="pii-pill ${rev ? 'open' : ''}">Xaridor: <b>${esc(name)}</b> · Tel: <b class="mono">${esc(phone)}</b></span>
+            </div>
+          </div>
+          <div class="side">${statusBadge(o.status)} ${acts.join(' ')}</div>
+        </article>`;
+      }).join('') : '<p class="empty">Bu bo\'limda buyurtmalar yo\'q.</p>';
+    }
+
+    function renderAudit() {
+      const list = loadAudit().slice(-150).reverse();
+      $('#audit-list').innerHTML = list.length ? list.map(a => `<div class="card audit-row">
+        <span class="when">${fmtDT(a.ts)}</span>
+        <span class="what"><b>${esc(a.actor)}</b>: ${esc(a.action)}</span>
+        <span class="audit-hash">hash: ${esc(a.hash.slice(0, 10))}…</span>
+        <span class="badge ${AUDIT_STATUS[a.status]}">${a.status}</span>
+      </div>`).join('') : '<p class="empty">Jurnal hozircha bo\'sh.</p>';
+    }
+
+    /* ========================================================================
+       ORDER MODAL & BUSINESS RULE (MIN_QTY = 5 kg, qty <= stock)
+       ======================================================================== */
+    function openOrder(id) {
+      if (!need('BUYER')) return;
+      refresh();
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      if (p.stock < MIN_QTY) { toast(`Qoldiq ${MIN_QTY} kg dan kam, buyurtma berib bo'lmaydi.`, 'warn'); renderCatalog(); return; }
+      ui.modalProduct = id; ui.lastFocus = document.activeElement;
+      $('#modal-title').textContent = p.name;
+      $('#modal-photo').innerHTML = visual(p.name, p.photo, 900);
+      $('#modal-meta').innerHTML = `Narxi: <b class="mono">${money(p.price)}/kg</b> · Omborda: <b class="mono">${fmt(p.stock)} kg</b> · Minimal: <b class="mono">${MIN_QTY} kg</b>`;
+      $('#modal-qty').value = '';
+      $('#modal-consent').checked = true;
+      $('#modal-msg').textContent = '';
+      $('#modal-rule-hint').textContent = '';
+      $('#modal-rule-hint').className = 'rule-hint';
+      $('#modal-total').textContent = "0 so'm";
+      $('#order-form').hidden = false;
+      $('#modal-result').hidden = true;
+      $('#modal-result').innerHTML = '';
+      $('#modal').hidden = false;
+      $('#modal-qty').focus();
+    }
+
+    function closeModal(skipFocus) {
+      if ($('#modal').hidden) return;
+      $('#modal').hidden = true; ui.modalProduct = null;
+      if (!skipFocus && ui.lastFocus && ui.lastFocus.focus && document.contains(ui.lastFocus)) ui.lastFocus.focus();
+    }
+
+    function updateTotal() {
+      const raw = $('#modal-qty').value.trim();
+      const p = state.products.find(x => x.id === ui.modalProduct);
+      const hint = $('#modal-rule-hint');
+      if (!p || !/^\d{1,6}$/.test(raw)) {
+        $('#modal-total').textContent = "0 so'm";
+        hint.textContent = '';
+        hint.className = 'rule-hint';
+        return;
+      }
+      const qty = Number(raw);
+      $('#modal-total').textContent = money(qty * p.price);
+      if (qty < MIN_QTY) {
+        hint.textContent = `Qoida: minimal buyurtma ${MIN_QTY} kg (yuborilsa rad etiladi).`;
+        hint.className = 'rule-hint bad';
+      } else if (qty > p.stock) {
+        hint.textContent = `Qoida: omborda faqat ${fmt(p.stock)} kg bor (yuborilsa rad etiladi).`;
+        hint.className = 'rule-hint bad';
+      } else {
+        hint.textContent = `Qoidaga mos (${MIN_QTY}–${fmt(p.stock)} kg oralig'ida).`;
+        hint.className = 'rule-hint ok';
+      }
+    }
+
+    function placeOrder() {
+      if (!need('BUYER')) return;
+      const msg = $('#modal-msg'); msg.textContent = '';
+      const raw = $('#modal-qty').value.trim();
+      if (!raw) { msg.textContent = 'Miqdorni kiriting.'; $('#modal-qty').focus(); return; }
+      if (!/^\d{1,6}$/.test(raw)) { msg.textContent = 'Miqdorni butun son bilan kiriting (kg).'; $('#modal-qty').focus(); return; }
+      if (!$('#modal-consent').checked) { msg.textContent = 'Davom etish uchun maxfiylik roziligini belgilang.'; $('#modal-consent').focus(); return; }
+
+      const qty = Number(raw);
+      refresh();
+      const p = state.products.find(x => x.id === ui.modalProduct);
+      if (!p) { msg.textContent = 'Mahsulot topilmadi.'; return; }
+
+      let status = 'ACCEPTED', reason = '';
+      if (qty < MIN_QTY) {
+        status = 'REJECTED';
+        reason = `Minimal buyurtma ${MIN_QTY} kg. Siz ${fmt(qty)} kg kiritdingiz.`;
+      } else if (qty > p.stock) {
+        status = 'REJECTED';
+        reason = `Omborda yetarli zaxira yo'q: so'raldi ${fmt(qty)} kg, mavjud ${fmt(p.stock)} kg.`;
+      }
+
+      const order = {
+        id: rid('ORD'), buyerName: state.user.name, buyerPhone: state.user.phone,
+        productId: p.id, productName: p.name, productPhoto: p.photo, qty, unitPrice: p.price,
+        total: status === 'ACCEPTED' ? qty * p.price : 0, status, reason, ts: Date.now()
+      };
+      if (status === 'ACCEPTED') p.stock -= qty;
+      state.orders.unshift(order);
+      commit();
+
+      const res = $('#modal-result');
+      $('#order-form').hidden = true; res.hidden = false;
+      if (status === 'ACCEPTED') {
+        logAudit(state.user.name, `Buyurtma qabul qilindi: ${p.name} (${qty} kg)`, 'SUCCESS');
+        res.innerHTML = `<div class="result ok">
+          <div class="result-head"><svg class="i"><use href="#i-check"/></svg> Buyurtma qabul qilindi</div>
+          <span>Raqami: <b class="mono">${esc(order.id)}</b></span>
+          <span>Mahsulot: <b>${esc(p.name)}</b> · <span class="mono">${fmt(qty)} kg</span></span>
+          <span>Jami to'lov: <b class="mono">${money(order.total)}</b></span>
+          <span>Omborda qoldi: <b class="mono">${fmt(p.stock)} kg</b></span>
+        </div>
+        <button class="btn btn-brand btn-block" type="button" data-action="close-modal">Katalogga qaytish</button>`;
+      } else {
+        logAudit(state.user.name, `Buyurtma rad etildi: ${p.name} (${qty} kg)`, 'DENIED');
+        const hi = p.stock >= MIN_QTY ? `${MIN_QTY} kg dan ${fmt(p.stock)} kg gacha` : 'minimal miqdordan kam qolgan';
+        res.innerHTML = `<div class="result bad">
+          <div class="result-head"><svg class="i"><use href="#i-alert"/></svg> Buyurtma rad etildi</div>
+          <span><b>Sabab:</b> ${esc(reason)}</span>
+          <span><b>Keyingi qadam:</b> miqdorni ${esc(hi)} oralig'ida qayta kiriting.</span>
+        </div>
+        ${p.stock >= MIN_QTY
+          ? `<button class="btn btn-brand btn-block" type="button" data-action="open-order" data-id="${esc(p.id)}">Miqdorni o'zgartirish</button>`
+          : '<button class="btn btn-block" type="button" data-action="close-modal">Yopish</button>'}`;
+      }
+      renderCurrent();
+    }
+
+    /* ========================================================================
+       FARMER ACTIONS
+       ======================================================================== */
+    function addProduct() {
+      if (!need('FARMER')) return;
+      const msg = $('#add-msg'); msg.textContent = '';
+      const name = $('#np-name').value.trim().replace(/\s+/g, ' ');
+      const category = $('#np-cat').value;
+      const price = Number($('#np-price').value), stock = Number($('#np-stock').value);
+      const photo = $('#np-photo').value.trim();
+      if (name.length < 2) { msg.textContent = 'Mahsulot nomini kiriting (kamida 2 belgi).'; return; }
+      if (!Number.isInteger(price) || price < 100 || price > MAX_PRICE) { msg.textContent = "Narx 100 so'mdan katta butun son bo'lishi kerak."; return; }
+      if (!Number.isInteger(stock) || stock < 1 || stock > MAX_STOCK) { msg.textContent = "Zaxira 1 kg dan katta butun son bo'lishi kerak."; return; }
+      refresh();
+      if (state.products.some(p => p.name.toLowerCase() === name.toLowerCase())) { msg.textContent = 'Bunday nomli mahsulot allaqachon bor.'; return; }
+      const regionMatch = name.match(/\(([^)]+)\)/);
+      const region = regionMatch ? regionMatch[1] : "O'zbekiston";
+      state.products.push({ id: rid('P'), name, category, region, farmer: state.user.name, price, stock, maxRef: Math.max(stock, 50), photo });
+      commit();
+      logAudit(state.user.name, `Yangi mahsulot qo'shildi: ${name} (${stock} kg)`, 'SUCCESS');
+      ['#np-name', '#np-price', '#np-stock', '#np-photo'].forEach(s => { $(s).value = ''; });
+      updateAddPreview();
+      toast("Mahsulot omborga qo'shildi.");
+      renderCurrent();
+    }
+
+    function saveProduct(id) {
+      if (!need('FARMER')) return;
+      const price = Number($(`#price-${id}`).value), stock = Number($(`#stock-${id}`).value);
+      if (!Number.isInteger(price) || price < 100 || price > MAX_PRICE || !Number.isInteger(stock) || stock < 0 || stock > MAX_STOCK) {
+        toast("Narx va zaxirani to'g'ri kiriting.", 'warn'); return;
+      }
+      refresh();
+      const p = state.products.find(x => x.id === id); if (!p) return;
+      const old = `${p.price} so'm, ${p.stock} kg`;
+      p.price = price; p.stock = stock;
+      if (stock > (p.maxRef || 50)) p.maxRef = stock;
+      commit();
+      logAudit(state.user.name, `${p.name} yangilandi: ${old} → ${price} so'm, ${stock} kg`, 'INFO');
+      toast("O'zgarishlar saqlandi.");
+      renderCurrent();
+    }
+
+    function restock(id) {
+      if (!need('FARMER')) return;
+      refresh();
+      const p = state.products.find(x => x.id === id); if (!p) return;
+      p.stock = Math.min(MAX_STOCK, p.stock + 20);
+      if (p.stock > (p.maxRef || 50)) p.maxRef = p.stock;
+      commit();
+      logAudit(state.user.name, `${p.name} zaxirasiga +20 kg qo'shildi (jami ${p.stock} kg)`, 'INFO');
+      renderCurrent();
+    }
+
+    function deleteProduct(id) {
+      if (!need('FARMER')) return;
+      refresh();
+      const p = state.products.find(x => x.id === id); if (!p) return;
+      state.products = state.products.filter(x => x.id !== id); commit();
+      ui.confirm = null;
+      logAudit(state.user.name, `Mahsulot o'chirildi: ${p.name}`, 'WARNING');
+      toast("Mahsulot o'chirildi.");
+      renderCurrent();
+    }
+
+    function setOrderStatus(id, status) {
+      if (!need('FARMER')) return;
+      refresh();
+      const o = state.orders.find(x => x.id === id);
+      if (!o || o.status !== 'ACCEPTED') { renderCurrent(); return; }
+      o.status = status;
+      if (status === 'CANCELLED') {
+        const p = state.products.find(x => x.id === o.productId);
+        if (p) p.stock = Math.min(MAX_STOCK, p.stock + o.qty);
+      }
+      commit(); ui.confirm = null;
+      logAudit(state.user.name, status === 'DELIVERED' ? `Buyurtma yetkazildi: ${o.id}` : `Buyurtma bekor qilindi, zaxira tiklandi: ${o.id}`, status === 'DELIVERED' ? 'SUCCESS' : 'WARNING');
+      toast(status === 'DELIVERED' ? 'Buyurtma yetkazildi deb belgilandi.' : 'Buyurtma bekor qilindi, zaxira qaytarildi.');
+      renderCurrent();
+    }
+
+    function revealPii(id) {
+      if (!need('FARMER')) return;
+      ui.revealed[id] = Date.now() + PII_VIEW_MS;
+      logAudit(state.user.name, `Xaridor ma'lumoti ochildi (30 soniya): ${id}`, 'WARNING');
+      renderFarmerOrders();
+    }
+
+    function resetDemo() {
+      if (!need('FARMER')) return;
+      state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      state.orders = []; commit();
+      ui.confirm = null; ui.revealed = {};
+      logAudit(state.user.name, "Demo ma'lumotlari tiklandi (audit jurnali saqlandi)", 'WARNING');
+      toast("Demo ma'lumotlari boshlang'ich holatga qaytarildi.");
+      renderCurrent();
+    }
+
+    /* ========================================================================
+       TIMERS: OTP, LOCKOUT, IDLE LOGOUT, PII COUNTDOWN
+       ======================================================================== */
+    function updateOtpUi() {
+      const btn = $('#send-otp-btn'), t = $('#otp-timer'), now = Date.now();
+      if (!ui.otp) { btn.textContent = 'Kod olish'; btn.disabled = lockLeft('buyer') > 0; t.textContent = ''; return; }
+      const left = Math.max(0, ui.otp.exp - now), cool = Math.max(0, ui.otp.sentAt + OTP_RESEND - now);
+      t.textContent = left > 0
+        ? `Kod amal qilish muddati: ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`
+        : 'Kod muddati tugadi. Yangi kod oling.';
+      btn.textContent = cool > 0 ? `Qayta yuborish (${Math.ceil(cool / 1000)}s)` : 'Qayta yuborish';
+      btn.disabled = cool > 0 || lockLeft('buyer') > 0;
+    }
+
+    function updateLockUi() {
+      const fl = lockLeft('farmer'), bl = lockLeft('buyer');
+      const fm = $('#farmer-msg'), bm = $('#buyer-msg');
+      if (fl > 0) {
+        $('#farmer-submit').disabled = true;
+        fm.textContent = `Ko'p xato urinish. ${Math.ceil(fl / 1000)} soniyadan keyin qayta urinib ko'ring.`;
+        ui.farmerLocked = true;
+      } else if (ui.farmerLocked) {
+        $('#farmer-submit').disabled = false; fm.textContent = ''; ui.farmerLocked = false;
+      }
+      if (bl > 0) {
+        $('#buyer-submit').disabled = true;
+        bm.textContent = `Ko'p xato urinish. ${Math.ceil(bl / 1000)} soniyadan keyin qayta urinib ko'ring.`;
+        ui.buyerLocked = true;
+      } else if (ui.buyerLocked) {
+        $('#buyer-submit').disabled = false; bm.textContent = ''; ui.buyerLocked = false;
+      }
+    }
+
+    function tick() {
+      const now = Date.now();
+      if (state.user && now - ui.lastActive > IDLE_MS) {
+        logout('Faolsizlik sababli tizimdan chiqarildi.');
+        return;
+      }
+      if (!$('#view-login').hidden) { updateOtpUi(); updateLockUi(); }
+      const hasRevealed = Object.keys(ui.revealed).length > 0;
+      if (hasRevealed) {
+        Object.keys(ui.revealed).forEach(id => { if (ui.revealed[id] <= now) delete ui.revealed[id]; });
+        if (state.user && state.user.role === 'FARMER' && ui.farmerTab === 'orders') renderFarmerOrders();
+      }
+    }
+
+    /* ========================================================================
+       EVENT DELEGATION
+       ======================================================================== */
+    const actions = {
+      'toggle-theme': toggleTheme,
+      'send-otp': sendOtp,
+      'apply-otp': el => { $('#buyer-otp').value = el.dataset.code; $('#buyer-otp').focus(); },
+      'fill-buyer': () => {
+        $('#buyer-name').value = "Zarifboyev Og'abek";
+        $('#buyer-phone').value = '+998 90 123 45 67';
+        sendOtp();
+      },
+      'fill-farmer': () => {
+        $('#farmer-login').value = 'ogabek';
+        $('#farmer-pass').value = 'Agro2026!';
+        $('#farmer-pin').value = '7788';
+        $('#farmer-submit').focus();
+      },
+      logout: () => logout(),
+      tab: el => setTab(el.dataset.group, el.dataset.tab),
+      'cat-filter': el => { ui.catalogFilter = el.dataset.value; renderCatalog(); },
+      'open-order': el => openOrder(el.dataset.id),
+      'set-qty': el => { $('#modal-qty').value = el.dataset.val; updateTotal(); $('#modal-qty').focus(); },
+      'set-qty-max': () => {
+        const p = state.products.find(x => x.id === ui.modalProduct);
+        if (p) { $('#modal-qty').value = p.stock; updateTotal(); $('#modal-qty').focus(); }
+      },
+      'close-modal': (el, e) => { if (el.id === 'modal' && e.target !== el) return; closeModal(); },
+      ask: el => { ui.confirm = el.dataset.key; renderCurrent(); },
+      unask: () => { ui.confirm = null; renderCurrent(); },
+      'save-prod': el => saveProduct(el.dataset.id),
+      restock: el => restock(el.dataset.id),
+      'del-prod': el => deleteProduct(el.dataset.id),
+      deliver: el => setOrderStatus(el.dataset.id, 'DELIVERED'),
+      'cancel-order': el => setOrderStatus(el.dataset.id, 'CANCELLED'),
+      reveal: el => revealPii(el.dataset.id),
+      filter: el => { ui.orderFilter = el.dataset.value; renderFarmerOrders(); },
+      'verify-audit': verifyAudit,
+      'reset-demo': resetDemo
+    };
+
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-action]');
+      if (!el || el.disabled) return;
+      const fn = actions[el.dataset.action];
+      if (fn) { ui.lastActive = Date.now(); fn(el, e); }
+    });
+
+    document.addEventListener('submit', e => {
+      e.preventDefault(); ui.lastActive = Date.now();
+      const id = e.target.id;
+      if (id === 'buyer-form') loginBuyer();
+      else if (id === 'farmer-form') loginFarmer();
+      else if (id === 'order-form') placeOrder();
+      else if (id === 'add-form') addProduct();
+    });
+
+    document.addEventListener('input', e => {
+      if (e.target.id === 'modal-qty') updateTotal();
+      else if (e.target.id === 'catalog-search' && state.user) renderCatalog();
+      else if (e.target.id === 'np-name' || e.target.id === 'np-photo') updateAddPreview();
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target.id === 'catalog-sort') { ui.catalogSort = e.target.value; renderCatalog(); }
+    });
+
+    document.addEventListener('pointerdown', () => { ui.lastActive = Date.now(); });
+    document.addEventListener('keydown', e => {
+      ui.lastActive = Date.now();
+      if (!$('#modal').hidden && e.key === 'Escape') closeModal();
+    });
+
+    /* ========================================================================
+       INIT
+       ======================================================================== */
+    (function init() {
+      const t = store.get(K.theme);
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      syncThemeIcon();
+      try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon); } catch {}
+      if (read(K.products, null) === null) write(K.products, DEFAULT_PRODUCTS);
+
+      renderMosaic();
+      $('#banner-photos').innerHTML = ['Quva anori', 'Parkent uzumi', 'Qizil olma']
+        .map(n => `<img src="${photoFor(n, '', 300)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`).join('');
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  })();
+  </script>
+</body>
+</html>
